@@ -1,4 +1,5 @@
 require 'yaml'
+require 'erb'
 
 module DatabaseCleaner
   module Spec
@@ -79,7 +80,7 @@ module DatabaseCleaner
 
       def db_config
         config_path = 'spec/support/config.yml'
-        @db_config ||= YAML.load(IO.read(config_path))
+        @db_config ||= YAML.load(ERB.new(IO.read(config_path)).result)
       end
 
       def default_config
